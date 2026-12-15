@@ -5,51 +5,63 @@
 class Wireway < Formula
   desc "Run local commands and resumable agent threads when GitHub or webhook events happen"
   homepage "https://github.com/Aether-Runtime/wireway"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.0/wireway_0.1.0_darwin_amd64.tar.gz"
-      sha256 "69015e93a3d0f6100b13e498f734dff6a543a6b97681deb54f15a9044096a291"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.1/wireway_0.1.1_darwin_amd64.tar.gz"
+      sha256 "50e88512a6ab95d91b11fe78abcf4a52943ff284862a2f8961509e2a24e78bc0"
 
       define_method(:install) do
         bin.install "wireway"
         bin.install_symlink "wireway" => "ww"
+        pkgshare.install "examples"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.0/wireway_0.1.0_darwin_arm64.tar.gz"
-      sha256 "a8d0e640ea566a8065c0b3f3916d3f17157181597eb609f0cfff210c244b284b"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.1/wireway_0.1.1_darwin_arm64.tar.gz"
+      sha256 "4be513599ce24cfb1e17205150618ed10fa0043bdee7b8c031a0846788751835"
 
       define_method(:install) do
         bin.install "wireway"
         bin.install_symlink "wireway" => "ww"
+        pkgshare.install "examples"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.0/wireway_0.1.0_linux_amd64.tar.gz"
-      sha256 "b0c62d8b06960fbff51396e3c7b1c95cd38d24a3e5f57e8c2ea3d1597a27e983"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.1/wireway_0.1.1_linux_amd64.tar.gz"
+      sha256 "3653ca1590da8e86a19cb5c5881e30764baee1bafe99bf7e68460b5fe492a187"
       define_method(:install) do
         bin.install "wireway"
         bin.install_symlink "wireway" => "ww"
+        pkgshare.install "examples"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.0/wireway_0.1.0_linux_arm64.tar.gz"
-      sha256 "ef0a2b572f028fd6df930fcba1280781cca0ea999bc1ae1bce38be1cc77dbd46"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.1.1/wireway_0.1.1_linux_arm64.tar.gz"
+      sha256 "e6cd9797226d212f9f932bbbbd37a244dc774ad3c2ccb2a396dadc8659289631"
       define_method(:install) do
         bin.install "wireway"
         bin.install_symlink "wireway" => "ww"
+        pkgshare.install "examples"
       end
     end
+  end
+
+  def caveats
+    <<~EOS
+      Example scripts, prompts, and trigger templates were installed to:
+        #{pkgshare}/examples
+    EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/wireway version")
     assert_match version.to_s, shell_output("#{bin}/ww version")
+    assert_path_exists pkgshare/"examples/triggers/implement-github.toml"
   end
 end
