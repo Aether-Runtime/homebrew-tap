@@ -5,13 +5,13 @@
 class Wireway < Formula
   desc "Run local commands and resumable agent threads when GitHub or webhook events happen"
   homepage "https://github.com/Aether-Runtime/wireway"
-  version "0.4.0"
+  version "0.4.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.0/wireway_0.4.0_darwin_amd64.tar.gz"
-      sha256 "b24661b801c0b03b89bf8f39b6a2034bee33453d68c97af3bf1f1f3bdb9ec132"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.1/wireway_0.4.1_darwin_amd64.tar.gz"
+      sha256 "de0f2ca26adada5b8dd977c376b32cee4d0c83dc1341234b71a7780212417ed4"
 
       define_method(:install) do
         bin.install "wireway"
@@ -20,8 +20,8 @@ class Wireway < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.0/wireway_0.4.0_darwin_arm64.tar.gz"
-      sha256 "35e5ffa202fbce049aaab45d550440389fc1eba1e90a0174b3e0c1e394560048"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.1/wireway_0.4.1_darwin_arm64.tar.gz"
+      sha256 "98e851c373316481c7b12831299aa3898f2b85586c3d7ec56f436edeaa38cf5e"
 
       define_method(:install) do
         bin.install "wireway"
@@ -33,8 +33,8 @@ class Wireway < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.0/wireway_0.4.0_linux_amd64.tar.gz"
-      sha256 "18c1fa2372161851b96dde13c973778e5be7c0ba81bbf0fe7febeb28d81247ea"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.1/wireway_0.4.1_linux_amd64.tar.gz"
+      sha256 "7c7509934eb6744c14ceeb8bfbf2693cd0357c5ca618d678cba973f44ffa6647"
       define_method(:install) do
         bin.install "wireway"
         bin.install_symlink "wireway" => "ww"
@@ -42,8 +42,8 @@ class Wireway < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.0/wireway_0.4.0_linux_arm64.tar.gz"
-      sha256 "51c70322f8b8ceeccf4581ce1d1d90f64d45d1b1d035b51f8c82190c836cc625"
+      url "https://github.com/Aether-Runtime/wireway/releases/download/v0.4.1/wireway_0.4.1_linux_arm64.tar.gz"
+      sha256 "864288218cba55985bcf77877c83fd2c940984f69535f239ab4231dbc3f93a52"
       define_method(:install) do
         bin.install "wireway"
         bin.install_symlink "wireway" => "ww"
